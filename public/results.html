@@ -199,6 +199,11 @@
         colorattributeList(character);
         colorScores(character);
       });
+
+      // set 1st place character as initial selected 
+      if (!currSelected) {
+        currSelected = card;
+      }
  
       return card;
     }
@@ -230,6 +235,7 @@
       let rowGroup = document.createElement('div');
       rowGroup.className = 'fighter-row-group';
       let currRank = members[0].rank;
+      // set initial selected character to 1st place 
       let rankLabel = document.createElement('span');
       
       if (currRank == 1) {
@@ -510,7 +516,6 @@
 
       let cursor = 0;
       const rowSizes = balancedRowSizes(attributeRequests.length, 4);
-      console.log(rowSizes);
       // creates the resulting stat list
       rowSizes.forEach(size => {
         const rowGroup = document.createElement('div');
@@ -606,6 +611,7 @@
 
       
       resizeMatchupGrid(grid);
+      currSelected.dispatchEvent(new Event("click"));
       window.addEventListener("resize", resizeMatchupGrid);
       
     })();
