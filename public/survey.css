@@ -1,0 +1,503 @@
+/* ===================================================================
+   Form layout
+   =================================================================== */
+
+form {
+  width: 1600px;
+  margin: 0 auto;
+  padding: 0 32px 0;
+}
+
+/* section description */
+
+.section-desc {
+  font-size: clamp(1rem, 3.5vw, 1.5rem);
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 6px auto 28px;
+  max-width: 60ch;
+  text-align: center;
+}
+
+
+.stat-section {
+  margin-top: 0;
+  text-align: center;
+}
+
+
+.section-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(6rem, 16vw, 5rem);
+  text-decoration: underline;
+  color: var(--text);
+  text-align: center;
+ 
+}
+
+.attributes-label {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 4vw, 3rem);
+  color: var(--text);
+  text-align: center;
+  margin: 0 0 12px 4px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+  gap: 20px;
+  justify-content:center;
+  min-width: 500px;
+  
+}
+
+/* ===================================================================
+   Stat cards
+   =================================================================== */
+
+.form-group {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.5rem;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.stat-desc {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0 0 6px;
+}
+
+.playstyle-disclaimer {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--danger);
+  margin: 0 0 12px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: auto;
+}
+
+/* Video preview */
+
+.stat-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: #000;
+  object-fit: contain;
+}
+
+/* Select */
+
+.select-wrap {
+  position: relative;
+}
+
+select {
+  width: 80%;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--text);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 40px 12px 14px;
+  cursor: pointer;
+  object-fit: contain;
+}
+
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+
+/* Segmented mandatory / preferred / ignore control */
+
+.radio-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+}
+
+.segment {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 9px 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segment input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segment:has(input:checked) {
+  background-color: var(--accent);
+}
+
+.segment:has(input:checked) span {
+  color: #101014;
+  font-weight: 600;
+}
+
+.segment:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.segment:hover {
+  color: var(--text);
+}
+
+/* Boolean trait toggle */
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toggle-track {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.toggle input:checked + .toggle-track {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.toggle input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(20px);
+  background-color: var(--accent);
+}
+
+.toggle input:focus-visible + .toggle-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toggle-text {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+/* Mii Swordfighter special card */
+
+.form-group--special {
+   background-color: var(--bg);
+   border: none;
+   border-radius: var(--radius-lg);
+   max-width: 100%;
+   padding-bottom: 150px;
+}
+
+.card-body--special {
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.stat-label--mii {
+  font-size: 3.5rem;
+}
+
+.mii-render {
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.section-label--swordfighter {
+  font-size: 4rem;
+  text-decoration: underline;
+  color: var(--danger);
+  text-align: center;
+  margin: 0 auto 12px;
+}
+
+/* ===================================================================
+   Matchups (index.html: character icon picker)
+   =================================================================== */
+
+/* The icon grid: as many columns as fit, each at least 72px wide */
+
+.matchup-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  background-color: var(--bg);
+  border-radius: var(--radius-lg);
+  align-items: center;
+}
+
+/* One character = one button. Neutral look first... */
+
+.matchup-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 6px;
+  width: 80px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.matchup-wrapper:has(input[name="matchup_mode"][value="1"]:checked) {
+  --hover-color:var(--success);
+}
+
+.matchup-wrapper:has(input[name="matchup_mode"][value="0"]:checked) {
+  --hover-color:var(--accent);
+}
+
+.matchup-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+
+.matchup-tile:hover {
+  border-color: var(--hover-color);
+  border-width: 3px;
+  transform: scale(1.05);
+}
+
+.matchup-tile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+/* ...then the two selected states, driven by the data-state attribute
+   that matchups.js sets on the button */
+
+.matchup-tile[data-state="win"] {
+  background-color: var(--success);
+}
+
+.matchup-tile[data-state="even"] {
+  background-color: var(--accent);
+}
+
+/* shown when an icon file can't be found (name text replaces the image) */
+.matchup-tile--noicon {
+  color: var(--text-muted);
+}
+
+.matchup-tile--noicon[data-state] {
+  color: #101014;
+}
+
+/* Controls under the grid: mode toggle, agreement switch, clear button */
+
+.matchup-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* reuses the .radio-group / .segment look, but only two options wide */
+
+.matchup-modes {
+  grid-template-columns: repeat(2, 1fr);
+  width: min(420px, 100%);
+}
+
+
+
+/* color each option like the tiles it paints (must come after the base
+   .segment:has(input:checked) rule, which is why it lives down here) */
+
+.segment--win:has(input:checked) {
+  background-color: var(--success);
+}
+
+
+.segment--even:has(input:checked) {
+  background-color: var(--accent);
+}
+
+.segment--irrelevant:has(input:checked) {
+  background-color: var(--text-muted);
+}
+
+.matchup-clear {
+  background: transparent;
+  background-color: var(--danger);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.2rem;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.matchup-clear:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+
+
+.matchup-clear:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ===================================================================
+   Submit
+   =================================================================== */
+
+.submit-btn {
+
+  text-align: center;
+  font-size: 2vw;
+  font-family: var(--font-display);
+ 
+  background-color: var(--text);
+  
+  color: #000000;
+  
+  border-width: 0.5vw;
+  cursor: pointer;
+  
+  position: fixed;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 25%;
+  height: 8vh;
+
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.submit-btn:hover {
+   border-color: var(--success);
+}
+
+.form-error {
+    display: none;
+}
+
+.form-error.visible {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 15px;
+    padding: 14px 20px;
+
+    background: #ff0000;
+    border: 1px solid #000000;
+
+    width: 50%;
+    height: 20%;
+
+
+    color: #000000;
+    font-size: 3vw;
+    font-weight: 600;
+    text-align: center;
+
+    position: fixed;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: fadeOut 0.5s ease-in 3s forwards;
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

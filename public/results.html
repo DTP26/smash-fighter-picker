@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Kanit:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/results.css">
 </head>
 
 <section id="home-start">
@@ -22,7 +23,7 @@
   </section>
   
 
-  <div class="seperator-title" aria-hidden="true"></div>
+  <div class="seperator" aria-hidden="true"></div>
 <body>
   <p class="results-sub">
   </p>
@@ -36,7 +37,7 @@
         <span class="legend--mid">Even, </span>
         <span class="legend--volatile">Volatile (Winning/Losing), </span>
         <span class="legend--mismatch">Even/Losing, </span>
-        <span class="legend--bigMismatch">Losing, </span> 
+        <span class="legend--bigMismatch">Losing </span> 
       </div>
       <div class="matchup-grid--results" id="matchupGrid"></div>
       <div class="attribute-list" id="statResults"></div>
@@ -96,7 +97,7 @@
       grid.style.display = "none"
       matchupExplain.style.display = "none";
     } else {
-      grid.style.height = "35vh";
+      grid.style.height = "30vh";
     }
     
     let currSelected = null;
@@ -174,9 +175,6 @@
       const card = document.createElement('div');
       card.className = 'fighter-card';
  
-      const portrait = document.createElement('div');
-      portrait.className = 'fighter-portrait';
- 
       const img = document.createElement('img');
       const label = document.createElement('div');
       label.className = 'fighter-name';
@@ -186,9 +184,8 @@
       img.alt = name;
       label.textContent = character.name;
  
-      portrait.appendChild(img);
-      portrait.appendChild(label);
-      card.appendChild(portrait);
+      card.appendChild(img);
+      card.appendChild(label);
       card.addEventListener("click", () =>{
         if (currSelected) {
           currSelected.dataset.state = "notSelected";

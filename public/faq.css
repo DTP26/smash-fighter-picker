@@ -1,0 +1,33 @@
+/* FAQ Page */
+
+.faq-label {
+
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, 8vw, 5rem);
+  color: var(--text);
+  text-align: center;
+  margin: 0;
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-family: var(--font-display);
+  margin-top: 2vh;
+}
+
+.faq-question {
+  color: var(--text);
+  font-size: 2vw;
+  list-style-type: none;
+}
+
+.faq-answer {
+  color: var(--success);
+  font-size: 1vw;
+  position: relative;
+  max-width: 80%;
+  left: 3vw;
+}

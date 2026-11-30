@@ -1,0 +1,429 @@
+
+
+/* ===================================================================
+   Results page
+   =================================================================== */
+ 
+.results-grid {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  justify-content:center;
+  box-sizing: content-box;
+}
+
+/* Left side with orderd character and their ranks*/
+ 
+.results-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+  height: 80dvh;
+  padding: 0 auto;
+  overflow-y: scroll;
+  overflow-x:hidden;
+}
+
+.fighter-row-group {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+ 
+.fighter-card {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 25%;
+  max-width: 50%;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 3px solid var(--border);
+  border-radius: var(--radius-lg);
+  gap: 8px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.fighter-card img {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  padding: 4px;
+}
+
+.fighter-card[data-state="selected"] {
+  border-width: 10px;
+}
+
+ 
+.fighter-name {
+  font-family: var(--font-display);
+  font-size: 2cqi;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.rank-label {
+  font-family: var(--font-display);
+  font-size: min(6cqi, 10cqb);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text);
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
+.rank-label--first {
+  color: rgb(255, 217, 0);
+
+  font-family: var(--font-display);
+  font-size: min(8cqi, 12cqb);
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.rank-label--second {
+  color: silver;
+
+  font-family: var(--font-display);
+  font-size: min(8cqi, 12cqb);
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
+.rank-label--third {
+  color: rgb(205, 127, 50);
+
+  font-family: var(--font-display);
+  font-size: min(8cqi, 12cqb);
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
+.results-group {
+  width: 100%;
+}
+
+.results-group + .results-group {
+  margin-top: 40px;
+}
+
+.results-group-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.results-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 3cqi;
+  max-width: 100%;
+  color: var(--group-color);
+}
+
+.results-group-blurb {
+  margin: 6px 0 0;
+  font-size: 2cqi;
+  color: var(--text-muted);
+}
+
+.results-group-header::after {
+  content: "";
+  display: block;
+  height: 4px;
+  margin-top: 20px;
+  border-radius: 2px;
+  background: var(--group-color);
+}
+
+.results-group-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+/* cards pick up their group's color */
+.results-group .fighter-card[data-state="selected"] {
+  border-color: var(--group-color);
+}
+
+.results-group--perfect {
+  --group-color: var(--perfect);
+}
+
+.results-group--match {
+  --group-color: var(--success);
+}
+
+.results-group--mid {
+  --group-color: var(--accent);
+}
+
+.results-group--mismatch {
+  --group-color: var(--danger-mild);
+}
+
+.results-group--bigMismatch {
+  --group-color: var(--danger);
+}
+
+@media (hover:hover) {
+.results-group .fighter-card:hover {
+  border-color: var(--group-color);
+}
+
+}
+
+/* Right side with character matchups and/or stats with total score*/
+
+
+.matchup-grid--results {
+  display: grid;
+  justify-content:center;
+  gap: 4px;
+  width: 95%;
+  margin: 10px 0;
+  padding: 4px;
+  background-color: var(--bg);
+  align-items: center;
+}
+
+.matchup-tile--results {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 4px;
+  border: 2px solid var(--border);
+  background-color: var(--surface-2);
+  transition: background-color 0.30s ease, border-color 0.30s ease, transform 0.15s ease;
+}
+
+.matchup-tile--results img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.matchup-tile--results[data-state="winning"] {
+  background-color: var(--perfect);
+}
+
+.matchup-tile--results[data-state="winning/even"] {
+  background-color: var(--success);
+}
+
+.matchup-tile--results[data-state="even"] {
+  background-color: var(--accent);
+}
+
+.matchup-tile--results[data-state="even/losing"] {
+  background-color: var(--danger-mild);
+}
+
+.matchup-tile--results[data-state="losing"] {
+  background-color: var(--danger);
+}
+
+.matchup-tile--results[data-state="volatile"] {
+  background-color: var(--volatile);
+}
+
+.attribute-list {
+  --cols: 4;                         /* chips per line */
+  --gap: 8px;                        /* space between chips */
+  --row-gap: 8px;                    /* space between rows */
+  --chip-h: clamp(52px, 9svh, 96px); /* every chip is this tall (scales with screen height) */
+  --chip-pad: 6px 4px;               /* padding inside each chip */
+  --label-size: min(10cqi, 22cqb);    /* label text: 8% of the chip's width, but at most 22% of its height */
+  --value-size: min(12cqi, 28cqb);   /* value text: same idea */
+}
+ 
+.score-list {
+  --cols: 3;
+  --gap: 12px;
+  --row-gap: 8px;
+  --chip-h: clamp(60px, 11svh, 110px);
+  --max-chip-w: 220px;               /* chips never get wider than this */
+  --chip-pad: 10px;
+  --label-size: min(18cqi, 30cqb);
+  --value-size: min(20cqi, 35cqb);
+}
+
+@media (max-width: 480px) {
+
+    .attribute-list {
+        --cols: 4;          
+        --gap: 4px;
+        --row-gap: 6px;
+        --chip-h: 56px;
+        --chip-pad: 3px;
+        --label-size: min(4cqi, 10cqb);
+        --value-size: min(6cqi, 12cqb);
+    }
+
+    .score-list {
+        --cols: 3;
+        --gap: 6px;
+        --row-gap: 6px;
+        --chip-h: 56px;
+        --chip-pad: 5px;
+        --label-size: min(4cqi, 10cqb);
+        --value-size: min(6cqi, 12cqb);
+    }
+
+    .fighter-name {
+        font-size: 3cqi;
+    }
+}
+
+.compare-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.matchup-explain {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: min(2cqb, 2cqi);
+  line-height: 1.2;
+}
+
+.attribute-list,
+.score-list {
+  --min-font: 8px;                   /* text never gets smaller than this */
+ 
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;                    /* only as big as the rows need; shrinks (and scrolls) if the panel is short */
+  width: 100%;
+  gap: var(--row-gap);
+}
+
+.attribute-list {
+  margin: 0 auto;
+  padding: 6px 0 4px;
+}
+ 
+.attribute-list:empty {
+  display: none;
+}
+ 
+.score-list {
+  padding: 4px 0;
+}
+
+.stat-row-group, 
+.score-row-group {
+  display: flex;
+  flex: none;                        /* a row is as tall as its chips, nothing more */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+}
+
+.stat-chip {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - 0.1px);
+  max-width: var(--max-chip-w, none);
+  height: var(--chip-h);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--chip-pad);
+ 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+ 
+  container-type: size;  
+}
+ 
+.stat-chip-label {
+  font-size: max(var(--min-font), var(--label-size));
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+
+}
+
+.attribute-list .stat-chip-value,
+.score-list .stat-chip-value {
+  font-size: max(var(--min-font), var(--value-size));
+  line-height: 1.2;
+}
+ 
+ 
+.stat-chip--match {
+  border-color: var(--success);
+}
+ 
+.stat-chip--match .stat-chip-value {
+  color: var(--success);
+}
+
+.stat-chip--perfect {
+  border-color: var(--perfect);
+}
+ 
+.stat-chip--perfect .stat-chip-value {
+  color: var(--perfect);
+}
+
+.stat-chip--mid {
+  border-color: var(--accent);
+}
+ 
+.stat-chip--mid .stat-chip-value {
+  color: var(--accent);
+}
+ 
+.stat-chip--bigMismatch {
+  border-color: var(--danger);
+}
+ 
+.stat-chip--bigMismatch .stat-chip-value {
+  color: var(--danger);
+}
+
+.stat-chip--mismatch {
+  border-color: var(--danger-mild);
+}
+ 
+.stat-chip--mismatch .stat-chip-value {
+  color: var(--danger-mild);
+}
+
