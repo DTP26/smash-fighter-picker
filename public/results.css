@@ -260,7 +260,7 @@
   --chip-h: clamp(52px, 9svh, 96px); /* every chip is this tall (scales with screen height) */
   --chip-pad: 6px 4px;               /* padding inside each chip */
   --label-size: min(10cqi, 22cqb);    /* label text: 8% of the chip's width, but at most 22% of its height */
-  --value-size: min(12cqi, 28cqb);   /* value text: same idea */
+  --value-size: min(11cqi, 26cqb);   /* value text: same idea */
 }
  
 .score-list {
@@ -283,7 +283,7 @@
         --chip-h: 56px;
         --chip-pad: 3px;
         --label-size: min(4cqi, 10cqb);
-        --value-size: min(6cqi, 12cqb);
+        --value-size: min(5cqi, 10cqb);
     }
 
     .score-list {

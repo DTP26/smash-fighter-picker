@@ -102,11 +102,6 @@
     
     let currSelected = null;
  
-    function formatValue(def, rawValue) {
-      if (rawValue === undefined || rawValue === null) return "—";
-      return def.values[rawValue] ?? String(rawValue);
-    }
- 
     // ===================================================================
     // Score groups
     // ===================================================================
@@ -127,7 +122,7 @@
     // Turns a score into a color state. Used by the stat chips AND by the
     // grouping below, so a character's group always matches its Overall chip.
     function scoreState(score, max) {
-      if (max <= 0) return "neutral";        // nothing was requested in this category
+      if (max <= 0) return "neutral";       
       const ratio = score / max;
       if (ratio >= 0.9) return "perfect";
       else if (ratio >= 0.7) return "match";
@@ -138,8 +133,6 @@
 
     // converst number to rank (1 -> 1st, etc.) Assumes number between 1-89
     function numToRank(number) {
-
-      
       let firstDigit = number % 10;
       const secondDigit = (number - firstDigit) / 10;
       let rank = "";
@@ -401,12 +394,23 @@
     let i = 0;
     for (row of attributeList.children) {
       for (chip of row.children) {
+        let charValue = 0;
         const def = STAT_DEFS[chip.dataset.attributeId];
-        const charValue = attributes[fighter.id - 1][chip.dataset.attributeId];
         const requestedValue = parseInt(attributeRequests[i]["value"]);
-        if (chip.dataset.attributeId == "effective_range") {
-          console.log(charValue);
-          console.log(requestedValue);
+        if (fighter.name == "Pokemon Trainer") {
+          const squirtleValue = attributes[fighter.id - 1][chip.dataset.attributeId];
+          const ivysaurValue = attributes[fighter.id][chip.dataset.attributeId];
+          const charizardValue = attributes[fighter.id + 1][chip.dataset.attributeId];
+          chip.children[1].textContent = def["values"][squirtleValue] + " / " + def["values"][ivysaurValue] + " / " + def["values"][charizardValue];
+          charValue = Math.round((squirtleValue + ivysaurValue + charizardValue) / 3);
+        } else if (fighter.name == "Pyra & Mythra") {
+          const pyraValue = attributes[fighter.id - 1][chip.dataset.attributeId];
+          const mythraValue = attributes[fighter.id][chip.dataset.attributeId];
+          chip.children[1].textContent = def["values"][pyraValue] + " / " + def["values"][mythraValue];
+          charValue = Math.round((pyraValue + mythraValue) / 2);
+        } else {
+          charValue = attributes[fighter.id - 1][chip.dataset.attributeId];
+          chip.children[1].textContent = def["values"][charValue];
         }
         let state = 'neutral';
         if (charValue == requestedValue) {
@@ -417,8 +421,6 @@
           state = "bigMismatch";
         }
         chip.className = `stat-chip stat-chip--${state}`;
-
-        chip.children[1].textContent = def["values"][charValue];
         i+= 1;
       }
     }
