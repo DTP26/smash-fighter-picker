@@ -31,6 +31,7 @@ body {
 
 .home-start {
   display: flex;
+  width: 100%;
 }
 
 /* Title */
@@ -51,7 +52,7 @@ body {
 .seperator {
   width: 100%;
   height: 8px;
-  margin: 30px auto;
+  margin: 20px auto;
   background: var(--text);
 }
 
@@ -140,126 +141,6 @@ body {
   .navbar-page {
     font-size: 14px;
   }
-
-
-  form {
-    padding: 0 16px 32px;
-  }
-
-  .form-group {
-    padding: 18px;
-  }
-
-  .matchup-grid {
-    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
-    gap: 6px;
-    padding: 10px;
-  }
-
-  .results-grid {
-    grid-template-columns: 40% 1fr;
-  }
-
-  .results-group-title {
-    font-size: 16px;
-  }
-
-.results-group-blurb {
-  font-size: 10px;
-}
-
-.compare-container {
-  height: 60vh;
-}
-
-  .matchup-explain {
-    font-size: 10px;
-    line-height: 1;
-  }
-  .fighter-card {
-    width: 100%;
-    max-width: none;
-    gap: 4px
-  }
-
-  .fighter-card[data-state="selected"] {
-    border-width: 5px;
-  }
-
-  .fighter-name {
-    font-size: 18px;
-  }
-
-  .rank-label {
-    font-size: 29px;
-  }
-
-  .rank-label--first {
-    font-size: 38px;
-  }
-
-  .rank-label--second {
-    font-size: 35px;
-  }
-
-  .rank-label--third {
-    font-size: 32px;
-  }
-
-.matchup-grid--results {
-  gap: 2px;
-  margin: 5px 0;
-  padding: 2px;
-}
-
-.matchup-tile--results {
-  background-color: var(--surface-2);
-  transition: background-color 0.30s ease, border-color 0.30s ease, transform 0.15s ease;
-}
-
-.stat-chip-label {
-  font-size: max(8px, min(24cqb, 20cqi));
-  color: var(--text-muted);
-  text-decoration: underline;
-}
- 
-.stat-chip-value {
-  font-size: max(10px, min(24cqb, 20cqi));
-  font-weight: 700;
-  color: var(--text);
-}
-
-.stat-row-group {
-  min-height: 12px;
-  max-height: 40px;
-  gap: 6px;
-  margin-bottom: 4px;
-  width: 100%;
-}
-
-.score-row-group {
-  min-height: 12px;
-  max-height: 40px;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-}
-
-.score-list .stat-chip{
-  gap: 6px;
-  padding: 5px;
-}
-
-.score-list .stat-chip-label {
-  font-size: max(12px, min(13cqi, 30cqb));
-}
-
-.score-list .stat-chip-value {
-  font-size: max(12px, min(13cqi, 30cqb));  
-}
-
-
-
 }
 
 @media (prefers-reduced-motion: reduce) {
