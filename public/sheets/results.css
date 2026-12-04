@@ -24,6 +24,14 @@
   overflow-x:hidden;
 }
 
+.results-explain {
+  text-align: center;
+  font-size: 2cqi;
+  line-height: 1.2;
+  margin: 10px auto;
+  padding: 0 auto;
+}
+
 .fighter-row-group {
   display: flex;
   flex-direction: row;
@@ -259,19 +267,19 @@
   --row-gap: 8px;                    /* space between rows */
   --chip-h: clamp(52px, 9svh, 96px); /* every chip is this tall (scales with screen height) */
   --chip-pad: 6px 4px;               /* padding inside each chip */
-  --label-size: min(10cqi, 22cqb);    /* label text: 8% of the chip's width, but at most 22% of its height */
-  --value-size: min(11cqi, 26cqb);   /* value text: same idea */
+  --label-size: min(20cqi, 30cqb);    /* label text: 8% of the chip's width, but at most 22% of its height */
+  --value-size: min(25cqi, 35cqb);   /* value text: same idea */
 }
  
 .score-list {
   --cols: 3;
   --gap: 12px;
   --row-gap: 8px;
-  --chip-h: clamp(60px, 11svh, 110px);
-  --max-chip-w: 220px;               /* chips never get wider than this */
+  --chip-h: clamp(60px, 11svh, 130px);
+  --max-chip-w: 250px;               /* chips never get wider than this */
   --chip-pad: 10px;
-  --label-size: min(18cqi, 30cqb);
-  --value-size: min(20cqi, 35cqb);
+  --label-size: min(40cqi, 50cqb);
+  --value-size: min(40cqi, 50cqb);
 }
 
 @media (max-width: 480px) {
@@ -282,8 +290,8 @@
         --row-gap: 6px;
         --chip-h: 56px;
         --chip-pad: 3px;
-        --label-size: min(4cqi, 10cqb);
-        --value-size: min(5cqi, 10cqb);
+        --label-size: min(10cqi, 15cqb);
+        --value-size: min(10cqi, 15cqb);
     }
 
     .score-list {
@@ -292,8 +300,8 @@
         --row-gap: 6px;
         --chip-h: 56px;
         --chip-pad: 5px;
-        --label-size: min(4cqi, 10cqb);
-        --value-size: min(6cqi, 12cqb);
+        --label-size: min(15cqi, 30cqb);
+        --value-size: min(20cqi, 30cqb);
     }
 
     .fighter-name {

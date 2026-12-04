@@ -4,7 +4,7 @@
 
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(3rem, 8vw, 5rem);
+  font-size: clamp(3rem, 5vw, 5rem);
   color: var(--text);
   text-align: center;
   margin: 0;
@@ -20,6 +20,7 @@
 
 .faq-question {
   color: var(--text);
+  text-decoration: underline;
   font-size: 2vw;
   list-style-type: none;
 }
@@ -30,4 +31,15 @@
   position: relative;
   max-width: 80%;
   left: 3vw;
+}
+
+@media (max-width: 480px) {
+  .faq-question {
+    font-size: 4vw;
+  }
+
+  .faq-answer {
+    font-size: 3vw;
+    left: 2vw;
+  }
 }

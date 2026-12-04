@@ -16,10 +16,7 @@
   --perfect: #ee00ff;
   --volatile: #ffffff;
 
-  --radius-lg: 0px;
-  --radius-md: 0px;
-
-  --font-display: "Comic Sans MS", serif;
+  --font-display: "Comic Sans MS", "Tahoma", sans-serif;
   --font-body: "Verdana", sans-serif;
 }
 
