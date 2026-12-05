@@ -275,8 +275,7 @@
   --cols: 3;
   --gap: 12px;
   --row-gap: 8px;
-  --chip-h: clamp(60px, 11svh, 130px);
-  --max-chip-w: 250px;               /* chips never get wider than this */
+  --chip-h: clamp(60px, 11svh, 200px);               /* chips never get wider than this */
   --chip-pad: 10px;
   --label-size: min(40cqi, 50cqb);
   --value-size: min(40cqi, 50cqb);
