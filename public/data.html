@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Kanit:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="sheets/styles.css">
-  <link rel="stylesheet" href="sheets/results.css">
+  <link rel="stylesheet" href="sheets/data.css">
 </head>
 
 <section id="home-start">
@@ -24,10 +24,35 @@
 
   <div class="seperator" aria-hidden="true"></div>
 <body>
-  <select class="fighterSelect" id="fighterSelect">
+  <div class="data-grid">
+    <div class="fighter-display">
+      <select class="fighter-select" id="fighterSelect"></select>
+      <img class="fighter-render" id="fighterImage" src="" alt="Fighter Image">
+    </div>
+    <div class = "fighter-matchups" id = "matchupsContainer">
 
-  </select>
- 
+      <h3 class="matchup-tier-name" id="WinningHeading" style="color: var(--perfect)"> Winning </text>
+      <section class="matchup-tier" id="Winning"></section>
+
+      <text class="matchup-tier-name" id="Winning/EvenHeading"style="color: var(--success)">Winning / Even</text>
+      <section class="matchup-tier" id="Winning/Even"></section>
+
+      <text class="matchup-tier-name" id="EvenHeading"style="color: var(--accent)">Even</text>
+      <section class="matchup-tier" id="Even">Even</section>
+
+      <text class="matchup-tier-name" id="VolatileHeading"style="color: var(--text)">Volatile (Winning / Losing)</text>
+      <section class="matchup-tier" id="Volatile">Volatile</section>
+
+      <text class="matchup-tier-name" id="Even/LosingHeading"style="color: var(--danger-mild)">Even / Losing</text>
+      <section class="matchup-tier" id="Even/Losing">Even/Losing</section>
+
+      <text class="matchup-tier-name" id="LosingHeading"style="color: var(--danger)">Losing</text>
+      <section class="matchup-tier" id="Losing">Losing</section>
+    </div>
+    <div class="fighter-attributes" id="fighterData">
+
+    </div>
+  </div>
 <script src="data.js"></script>
 </script>
 
