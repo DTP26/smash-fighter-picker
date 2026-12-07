@@ -106,6 +106,7 @@ async function startServer() {
         console.error("❌ Server failed to start.");
         process.exit(1);
     }
+
 }
 
 startServer();

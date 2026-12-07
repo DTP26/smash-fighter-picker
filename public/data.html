@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Fighter Matches</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Kanit:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sheets/styles.css">
+  <link rel="stylesheet" href="sheets/data.css">
+</head>
+
+<section id="home-start">
+    <h1 class="title-label">Smash Picker</h1>
+    <nav class="navbar-pages">
+      <ul>
+        <li><a class="navbar-page" href="index.html">Picker</a></li>
+        <li><a class="navbar-page" href="data.html">Data</a></li>
+        <li><a class="navbar-page"href="faq.html">Faq</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <div class="seperator" aria-hidden="true"></div>
+<body>
+  <div class="data-grid">
+    <div class="fighter-display">
+      <select class="fighter-select" id="fighterSelect"></select>
+      <img class="fighter-render" id="fighterImage" src="" alt="Fighter Image">
+    </div>
+    <div class = "fighter-matchups" id = "matchupsContainer">
+
+      <h3 class="matchup-tier-name" id="WinningHeading" style="color: var(--perfect)"> Winning </text>
+      <section class="matchup-tier" id="Winning"></section>
+
+      <text class="matchup-tier-name" id="Winning/EvenHeading"style="color: var(--success)">Winning / Even</text>
+      <section class="matchup-tier" id="Winning/Even"></section>
+
+      <text class="matchup-tier-name" id="EvenHeading"style="color: var(--accent)">Even</text>
+      <section class="matchup-tier" id="Even">Even</section>
+
+      <text class="matchup-tier-name" id="VolatileHeading"style="color: var(--text)">Volatile (Winning / Losing)</text>
+      <section class="matchup-tier" id="Volatile">Volatile</section>
+
+      <text class="matchup-tier-name" id="Even/LosingHeading"style="color: var(--danger-mild)">Even / Losing</text>
+      <section class="matchup-tier" id="Even/Losing">Even/Losing</section>
+
+      <text class="matchup-tier-name" id="LosingHeading"style="color: var(--danger)">Losing</text>
+      <section class="matchup-tier" id="Losing">Losing</section>
+    </div>
+    <div class="fighter-attributes" id="fighterData">
+
+    </div>
+  </div>
+<script src="data.js"></script>
+</script>
+
+</body>
+</html>
+

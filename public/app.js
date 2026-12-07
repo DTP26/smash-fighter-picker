@@ -268,11 +268,6 @@ document.addEventListener("DOMContentLoaded", () => {
         JSON.stringify({attributeRequests, matchupRequests})
     );
 
-    localStorage.setItem(
-      "information",
-      JSON.stringify({attributes, matchups})
-    );
-
 
     window.location.href = "results.html";
   });
