@@ -1,3 +1,24 @@
+const STAT_DEFS = {
+    "run_speed" : {label: "Run Speed", values: { 1: "Fast", 0: "Average", "-1": "Slow" } },
+    "initial_dash" : {label: "Initial Dash", values: { 1: "Fast", 0: "Average", "-1": "Slow" } },
+    "air_speed" : {label: "Air Speed", values: { 1: "Fast", 0: "Average", "-1": "Slow" } },
+    "air_acceleration": {label: "Air Acceleration", values: { 1: "Fast", 0: "Average", "-1": "Slow" } },
+    "weight": { label: "Weight", values: { 1: "Heavy", 0: "Average", "-1": "Light" } },
+    "normal_fall": {label: "Normal Fall Speed", values: { 1: "Fast-Faller", 0: "Average", "-1": "Floaty" } },
+    "fast_fall": {label: "Fast Fall Speed", values: { 1: "Fast-Faller", 0: "Average", "-1": "Floaty" } },
+    "fast_escape": {label: "Fast Escape Option", values: { "true": "Yes", "false": "No" } },
+    "multiple_jumps": {label: "Multiple Double Jumps", values: { "true": "Yes", "false": "No" } },
+    "anti_projectile": {label: "Anti-Projectile Move", values: { "true": "Yes", "false": "No" } },
+    "has_item": {label: "Has Item", values: { "true": "Yes", "false": "No" } },
+    "has_zair": {label: "Has Zair", values: { "true": "Yes", "false": "No" } },
+    "sig_change": {label: "Form/Moveset Change", values: { "true": "Yes", "false": "No" } },
+    
+    "effective_range":
+    {label: "Effective Range",
+        values: { 5: "Long Range", 4: "Long-Mid Range", 3: "Mid Range", 2: "Close-Mid Range", 1: "Close Range", 6: "Adaptive" }
+    },
+};
+
 document.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch("/api/data");
     const data = await response.json();
@@ -31,6 +52,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             select.add(new Option(character.name, character.id));
         }
     }
+
     select.addEventListener('change', () => {
         // update character image
         if (select.value == 38) {
@@ -91,12 +113,29 @@ document.addEventListener("DOMContentLoaded", async () => {
                     seperator.className = "matchup-seperator";
                     tier.appendChild(seperator);
                 }
+                tier.style.display = ""
                 document.getElementById(tier.id + "Heading").style.display = "";
             } else {
+                console.log("not displaying " + tier.id);
+                tier.style.display = "none"
                 document.getElementById(tier.id + "Heading").style.display = "none";
             }
         };
-        
+
+        // update attributes 
+        for (attribute of Object.keys(attributes[select.value - 1])) {
+            if (Object.hasOwn(STAT_DEFS, attribute)) {
+                let def = STAT_DEFS[attribute];
+                let charValue = STAT_DEFS[attribute].values[attributes[select.value - 1][attribute]];
+                let listItem = document.getElementById(attribute);
+                if (listItem != null) {
+                    listItem.textContent = def.label + ": " + charValue;
+                } else {
+                    console.log("element not found");
+                }
+            }
+
+        }
 
     });
 

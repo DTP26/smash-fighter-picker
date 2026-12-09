@@ -24,15 +24,23 @@
   align-items: center;
 }
 
+.fighter-matchups {
+  border: 2px solid var(--border);
+  border-color: white;
+  padding: 4px 0;
+  display: block;
+  height: fit-content;
+}
+
 .fighter-icon {
   object-fit: contain;
-  width: 40px;
+  width: 35px;
   aspect-ratio: 1 / 1;
 }
 
 .fighter-render {
   width: 100%;
-  max-width: 400px;
+  max-width: 500px;
   aspect-ratio: 1 / 1;
   object-fit: contain;
   padding: 16px;
@@ -40,19 +48,24 @@
 
 .matchup-tier {
   display: flex;
-  flex: none;                        /* a row is as tall as its chips, nothing more */
+  flex: none;
   flex-wrap: wrap;
   justify-content: center;
-  padding: 6px auto;
+  padding: 6px 0;
   margin: 8px auto 0;
   width: 100%;
-  max-height: 100%;
 }
 
 .matchup-tier-name {
+  display: block;
   text-align: center;
   font-size: 1rem;
   margin: 0 auto 10px;
+}
+
+.matchup-tier[hidden],
+.matchup-tier-name[hidden] {
+  display: none !important;
 }
 
 .matchup-seperator {
@@ -60,5 +73,14 @@
   height: 2px;
   margin: 16px auto;
   background: var(--text);
+}
+
+.fighter-attributes {
+  font-size: 1.5rem;
+  list-style-type: none;
+}
+
+.fighter-attributes > li {
+  margin-bottom: 10px;
 }
 
