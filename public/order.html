@@ -3,33 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smash Character Finder</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Kanit:wght@600;700&display=swap" rel="stylesheet">
+  <title>Smash Picker: Mains</title>
   <link rel="stylesheet" href="sheets/styles.css">
   <link rel="stylesheet" href="sheets/order.css">
 </head>
 <body>
 
+  <!-- same header as your other pages, plus a link to this one -->
   <section id="home-start">
     <h1 class="title-label">Smash Picker</h1>
     <nav class="navbar-pages">
       <ul>
-        <li><a class="navbar-page" href="index.html">Picker</a></li>
-        <li><a class="navbar-page"href="faq.html">Faq</a></li>
+        <li><a class="navbar-page" href="index.html">Main Picker</a></li>
+        <li><a class="navbar-page" href="order.html" aria-current="page">Main Orderer</a></li>
+        <li><a class="navbar-page" href="faq.html">Faq</a></li>
       </ul>
     </nav>
   </section>
-  
 
   <div class="seperator" aria-hidden="true"></div>
 
-  <div class="matchup-wrapper">
-    <div class="matchup-grid" id="matchupGrid"></div>
-        <div class="matchup-controls">
-        </div>
-      </div>
+
+  <h2 class="mains-heading" id="pick-heading">Main Orderer</h2>
+  <p class="mains-status" id="pickStatus" aria-live="polite"> Pick up to 5 characters that you play on the left side grid. <br>Order them based on how 
+    who you'd prefer to play. <br>The characters you should pick for each matchup will be displayed on the right.
+  </p>
+
+  <main class="mains-layout">
+
+    <!-- left: pick characters, then order them -->
+    <section class="mains-left" aria-labelledby="pick-heading">
+      
+      <!-- mains.js fills this with one <button class="pick-tile"> per character -->
+      <div class="pick-grid" id="pickGrid"></div>
+
+      <!-- mains.js fills this with one <li class="priority-item"> per pick -->
+      <ol class="priority-list" id="priorityList" aria-labelledby="priority-heading"></ol>
     </section>
 
-<script src="/order.js"></script>
+    <!-- right: one row per pick, filled in by mains.js whenever the left side changes -->
+    <section class="mains-right" aria-labelledby="results-heading">
+      <div class="mains-results" id="mainsResults"></div>
+    </section>
+
+  </main>
+
+  <script src="/order.js"></script>
+</body>
+</html>
