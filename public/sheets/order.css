@@ -1,0 +1,281 @@
+/* ===================================================================
+   Mains page (mains.html)
+
+   Self-contained: it only borrows your color, radius and font variables
+   from styles.css (--bg, --surface, --surface-2, --border, --text,
+   --text-muted, --accent, --radius-lg, --radius-md, --font-display).
+
+   Layout: two columns. Left = pick grid on top, priority list below.
+   Right = MAX_PICKS equal rows that always have room, so nothing scrolls
+   and the layout never jumps when you add or remove a character.
+   =================================================================== */
+
+/* ---- knobs --------------------------------------------------------- */
+
+.mains-layout {
+  --tile: 40px;     /* size of one character button in the pick grid */
+  --rank-1: rgb(255, 217, 0);           /* gold, silver, bronze: same as the rank labels on the results page */
+  --rank-2: silver;
+  --rank-3: rgb(205, 127, 50);
+
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 24px;
+  width: min(1600px, 100%);
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+/* ---- headings and small text -------------------------------------- */
+
+.mains-heading {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  text-align: center;
+  text-decoration: underline;
+  color: var(--text);
+}
+
+.mains-status {
+  margin: 0 0 12px;
+  text-align: center;
+  color: var(--text-muted);
+  margin-inline: auto;
+}
+
+/* ---- left: the pick grid ------------------------------------------- */
+
+.pick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  background-color: var(--bg);
+  border-radius: var(--radius-lg);
+}
+
+.pick-tile {
+  position: relative;                    /* the number badge is positioned against this */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  aspect-ratio: 1 / 1;
+  padding: 3px;
+  border: 2px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.6rem;                     /* only visible when an icon file is missing */
+  line-height: 1.1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pick-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;                  /* clicks always land on the button, not the image */
+}
+
+@media (hover: hover) {
+  .pick-tile:hover {
+    border-color: var(--text-muted);
+    transform: scale(1.05);
+  }
+}
+
+/* picked: yellow, with the priority number in a badge (mains.js sets data-rank) */
+.pick-tile[aria-pressed="true"] {
+  border-color: var(--text);
+}
+
+/* when 5 are picked, the rest look unavailable (mains.js sets data-full) */
+.pick-grid[data-full="true"] .pick-tile:not([aria-pressed="true"]) {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ---- left: the priority list ----------------------------------------- */
+
+.priority-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.priority-item {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background-color: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: var(--radius-lg);
+  cursor: grab;
+  user-select: none;
+}
+
+.priority-item.dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+
+.priority-rank {
+  min-width: 1.2em;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.priority-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.priority-name {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.priority-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.icon-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.priority-empty {
+  padding: 16px;
+  border: 3px dashed var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* gold / silver / bronze for the top three, the same colors as the results page ranks */
+.priority-item[data-rank="1"],
+.main-row[data-rank="1"] { border-color: var(--rank-1); }
+
+.priority-item[data-rank="2"],
+.main-row[data-rank="2"] { border-color: var(--rank-2); }
+
+.priority-item[data-rank="3"],
+.main-row[data-rank="3"] { border-color: var(--rank-3); }
+
+.priority-item[data-rank="1"] .priority-rank,
+.main-row[data-rank="1"] .main-rank { color: var(--rank-1); }
+
+.priority-item[data-rank="2"] .priority-rank,
+.main-row[data-rank="2"] .main-rank { color: var(--rank-2); }
+
+.priority-item[data-rank="3"] .priority-rank,
+.main-row[data-rank="3"] .main-rank { color: var(--rank-3); }
+
+/* ---- right: the result rows --------------------------------------------- */
+
+/* stays on screen while you scroll the left side */
+.mains-right {
+  position: sticky;
+  top: 12px;
+  align-self: start;
+}
+
+.mains-results {
+  display: block;
+  gap: 10px;
+}
+
+
+.main-row {
+  display: grid;
+  grid-template-columns: 10% 1fr;
+  justify-content: center;
+  margin: 8px auto 0;
+  width: 100%;
+  gap: 12px;
+  padding: 8px;
+}
+
+
+.main-portrait {
+  position: relative;
+  min-width: 0;
+}
+
+.main-render {
+  width: 90px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.main-count {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.main-icons {
+  display: block;
+  border: 3px solid var(--border);
+  gap: 3px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.main-icon {
+  width: 32px;
+  aspect-ratio: 1 / 1;
+  padding: 2px;
+  object-fit: contain;
+}
+
+.main-empty {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* ---- phones --------------------------------------------------------------- */
+
+@media (max-width: 800px) {
+  .mains-layout {
+    grid-template-columns: minmax(0, 1fr);   /* one column: the results sit under the list */
+  }
+
+  .mains-right {
+    position: static;
+  }
+}

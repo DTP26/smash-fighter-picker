@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smash Picker: Mains</title>
+  <link rel="stylesheet" href="sheets/styles.css">
+  <link rel="stylesheet" href="sheets/order.css">
+</head>
+<body>
+
+  <!-- same header as your other pages, plus a link to this one -->
+  <section id="home-start">
+    <h1 class="title-label">Smash Picker</h1>
+    <nav class="navbar-pages">
+      <ul>
+        <li><a class="navbar-page" href="index.html">Main Picker</a></li>
+        <li><a class="navbar-page" href="order.html" aria-current="page">Main Orderer</a></li>
+        <li><a class="navbar-page" href="faq.html">Faq</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <div class="seperator" aria-hidden="true"></div>
+
+
+  <h2 class="mains-heading" id="pick-heading">Main Orderer</h2>
+  <p class="mains-status" id="pickStatus" aria-live="polite"> Pick up to 5 characters that you play on the left side grid. <br>Order them based on how 
+    who you'd prefer to play. <br>The characters you should pick for each matchup will be displayed on the right.
+  </p>
+
+  <main class="mains-layout">
+
+    <!-- left: pick characters, then order them -->
+    <section class="mains-left" aria-labelledby="pick-heading">
+      
+      <!-- mains.js fills this with one <button class="pick-tile"> per character -->
+      <div class="pick-grid" id="pickGrid"></div>
+
+      <!-- mains.js fills this with one <li class="priority-item"> per pick -->
+      <ol class="priority-list" id="priorityList" aria-labelledby="priority-heading"></ol>
+    </section>
+
+    <!-- right: one row per pick, filled in by mains.js whenever the left side changes -->
+    <section class="mains-right" aria-labelledby="results-heading">
+      <div class="mains-results" id="mainsResults"></div>
+    </section>
+
+  </main>
+
+  <script src="/order.js"></script>
+</body>
+</html>
