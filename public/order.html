@@ -14,9 +14,10 @@
     <h1 class="title-label">Smash Picker</h1>
     <nav class="navbar-pages">
       <ul>
-        <li><a class="navbar-page" href="index.html">Main Picker</a></li>
-        <li><a class="navbar-page" href="order.html" aria-current="page">Main Orderer</a></li>
-        <li><a class="navbar-page" href="faq.html">Faq</a></li>
+        <li><a class="navbar-page" href="index.html">Picker</a></li>
+         <li><a class="navbar-page" href="order.html">Orderer</a></li>
+        <li><a class="navbar-page" href="data.html">Data</a></li>
+        <li><a class="navbar-page"href="faq.html">Faq</a></li>
       </ul>
     </nav>
   </section>
@@ -26,7 +27,7 @@
 
   <h2 class="mains-heading" id="pick-heading">Main Orderer</h2>
   <p class="mains-status" id="pickStatus" aria-live="polite"> Pick up to 5 characters that you play on the left side grid. <br>Order them based on how 
-    who you'd prefer to play. <br>The characters you should pick for each matchup will be displayed on the right.
+    who you'd prefer to play. <br>  The characters you should pick for each matchup will be displayed on the right.
   </p>
 
   <main class="mains-layout">
@@ -36,6 +37,19 @@
       
       <!-- mains.js fills this with one <button class="pick-tile"> per character -->
       <div class="pick-grid" id="pickGrid"></div>
+
+      <p class="mains-status" id="pickStatus" aria-live="polite"> Toggle "main bias" if you want higher priority characters
+        to be preferred for matchups they don't lose, even if a lower priority character wins it. <br>
+  </p>
+
+
+      
+
+      <label class="toggle">
+        <input type="checkbox" id="mainBias" value="1">
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span class="toggle-text">Main bias</span>
+      </label>
 
       <!-- mains.js fills this with one <li class="priority-item"> per pick -->
       <ol class="priority-list" id="priorityList" aria-labelledby="priority-heading"></ol>

@@ -44,28 +44,32 @@ function ordinal(n) {
 //   mains:     { [characterId]: { priority, matchups: [] } }   (lower priority number = more important)
 //   matchups:  matchups[a][b] = how a's players rate a vs b
 //   opponents: the ids to hand out (every character that can be fought)
-// Changes from the original: the lists are emptied first (so re-running it on
-// every click doesn't pile up duplicates), it does nothing when nobody is
-// picked, and the opponents come from the data instead of a hard-coded 1-89.
-function characterOrder(mains, matchups, opponents) {
+//   bias: if true, the higher prority character will only be superceded if they lose to a character
+
+function characterOrder(mains, matchups, opponents, bias) {
   const mainIds = Object.keys(mains);
   mainIds.forEach(id => { mains[id].matchups = []; });
   if (mainIds.length === 0) return;
 
   for (const opponent of opponents) {
-    // To leave your own picks out of the lists, uncomment this line:
-    // if (mains[opponent]) continue;
 
     let bestId = null;
     let bestScore = -Infinity;
     for (const mainId of mainIds) {
       const score = matchups[mainId][opponent] - matchups[opponent][mainId];
-      // a main wins if it scores higher, or ties and has the higher priority (smaller number)
-      if (bestId === null || score > bestScore ||
-          (score === bestScore && mains[mainId].priority < mains[bestId].priority)) {
-        bestScore = score;
-        bestId = mainId;
+      if (bestId === null) {
+          bestScore = score;
+          bestId = mainId;
       }
+      else if (mains[mainId].priority < mains[bestId].priority) {
+        if (score >= bestScore || (bias && (score >= 0))) {
+          bestScore = score;
+          bestId = mainId;
+        }
+      } else if (score > bestScore && (bestScore < 0 || !bias)) {
+          bestScore = score;
+          bestId = mainId;
+      } 
     }
     mains[bestId].matchups.push(opponent);
   }
@@ -75,6 +79,7 @@ function characterOrder(mains, matchups, opponents) {
 
 document.addEventListener("DOMContentLoaded", async () => {
   const pickGrid = document.getElementById("pickGrid");
+  const mainBias = document.getElementById("mainBias");
   const priorityList = document.getElementById("priorityList");
   const resultsBox = document.getElementById("mainsResults");
 
@@ -177,6 +182,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     render();
   }
+
+
 
   function renderGrid() {
     tiles.forEach((tile, id) => {
@@ -304,7 +311,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     picks.forEach((id, index) => {
       mains[id] = { priority: index + 1, matchups: [] };
     });
-    characterOrder(mains, matchups, opponentIds);
+    characterOrder(mains, matchups, opponentIds, mainBias.checked);
 
     picks.forEach((id, index) => {
       const name = displayName(byId.get(id));
@@ -320,7 +327,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       portraitImg.src = `${RENDER_PATH}/${name}.png`;
       portraitImg.alt = name;
       portrait.appendChild(portraitImg);
-      portrait.appendChild(el("span", "main-count", `\n best option vs ${Math.round(wins.length / 86 * 100)}% of the cast`));
+      portrait.appendChild(el("p", "main-count", `\n best option vs ${Math.round(wins.length / 86 * 100)}% of the cast`));
       
 
       const icons = el("div", "main-icons");
@@ -345,6 +352,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       
     });
   }
+  mainBias.addEventListener("change", render);
 
   // ---- redraw everything ----------------------------------------------------------------------
   function render() {
