@@ -1,0 +1,86 @@
+.data-grid {
+  display: grid;
+  grid-template-columns: 30% 35% 35%;
+  justify-content:center;
+  box-sizing: content-box;
+}
+
+.fighter-select {
+  width: 40%;
+  padding: 8px;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  color: var(--text);
+  background-color: var(--surface-2);
+  cursor: pointer;
+}
+
+.fighter-display {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 auto;
+  align-items: center;
+}
+
+.fighter-matchups {
+  border: 2px solid var(--border);
+  border-color: white;
+  padding: 4px 0;
+  display: block;
+  height: fit-content;
+}
+
+.fighter-icon {
+  object-fit: contain;
+  width: 35px;
+  aspect-ratio: 1 / 1;
+}
+
+.fighter-render {
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  padding: 16px;
+}
+
+.matchup-tier {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 6px 0;
+  margin: 8px auto 0;
+  width: 100%;
+}
+
+.matchup-tier-name {
+  display: block;
+  text-align: center;
+  font-size: 1rem;
+  margin: 0 auto 10px;
+}
+
+.matchup-tier[hidden],
+.matchup-tier-name[hidden] {
+  display: none !important;
+}
+
+.matchup-seperator {
+  width: 100%;
+  height: 2px;
+  margin: 16px auto;
+  background: var(--text);
+}
+
+.fighter-attributes {
+  font-size: 1.5rem;
+  list-style-type: none;
+}
+
+.fighter-attributes > li {
+  margin-bottom: 10px;
+}
+

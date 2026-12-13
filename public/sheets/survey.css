@@ -37,7 +37,7 @@ form {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  width: 75%;
+  width: 1000px;
   margin: 0 auto;
   padding: 16px;
   background-color: var(--bg);
@@ -264,7 +264,6 @@ select {
   color: var(--text);
   background-color: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
   padding: 12px 40px 12px 14px;
   cursor: pointer;
   object-fit: contain;
