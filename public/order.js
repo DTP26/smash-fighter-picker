@@ -39,17 +39,20 @@ function ordinal(n) {
   return n + (["th", "st", "nd", "rd"][n % 10] || "th");
 }
 
-// Your algorithm. For every opponent it finds the picked character who does
-// best against them and adds that opponent to that character's `matchups` list.
+// Finds the best option amongst the user's selected characters for each matchup
+// Also keeps track of matchups that all of the characters lose
 //   mains:     { [characterId]: { priority, matchups: [] } }   (lower priority number = more important)
 //   matchups:  matchups[a][b] = how a's players rate a vs b
 //   opponents: the ids to hand out (every character that can be fought)
 //   bias: if true, the higher prority character will only be superceded if they lose to a character
+//   allLose: a set of characters that all of the users mains lose to
 
-function characterOrder(mains, matchups, opponents, bias) {
+function characterOrder(mains, matchups, opponents, bias, allLose) {
   const mainIds = Object.keys(mains);
+  allLose.clear();
   mainIds.forEach(id => { mains[id].matchups = []; });
   if (mainIds.length === 0) return;
+
 
   for (const opponent of opponents) {
 
@@ -72,6 +75,9 @@ function characterOrder(mains, matchups, opponents, bias) {
       } 
     }
     mains[bestId].matchups.push(opponent);
+    if (bestScore == -2) {
+      allLose.add(opponent);
+    }
   }
 }
 
@@ -82,6 +88,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const mainBias = document.getElementById("mainBias");
   const priorityList = document.getElementById("priorityList");
   const resultsBox = document.getElementById("mainsResults");
+  const loseGrid = document.getElementById("loseGrid");
+  const loseMessage = document.getElementById("loseMessage");
 
   // ---- load the data -----------------------------------------------------
   let characters;
@@ -311,7 +319,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     picks.forEach((id, index) => {
       mains[id] = { priority: index + 1, matchups: [] };
     });
-    characterOrder(mains, matchups, opponentIds, mainBias.checked);
+    const allLose = new Set();
+    characterOrder(mains, matchups, opponentIds, mainBias.checked, allLose);
 
     picks.forEach((id, index) => {
       const name = displayName(byId.get(id));
@@ -351,8 +360,34 @@ document.addEventListener("DOMContentLoaded", async () => {
       resultsBox.appendChild(row);
       
     });
+
+    loseGrid.replaceChildren();
+
+    if (allLose.size === 0) {
+      loseMessage.className = "lose-message lose-message--clear";
+      loseMessage.textContent = "Congrats! Your lineup has an at least debately even matchup into every character!";
+      return;
+    }
+
+    const who = picks.length === 1 ? "Your character loses to " : "Warning: All of your roster lose to ";
+    const them = allLose.size === 1 ? "this character" : `these ${allLose.size} characters`;
+    loseMessage.className = "lose-message";
+    loseMessage.textContent = `${who} ${them}:`;
+
+     [...allLose].sort((a, b) => orderIndex.get(a) - orderIndex.get(b))  
+      .forEach(id => {
+        const name = displayName(byId.get(id));
+        const icon = el("img", "lose-icon");
+        icon.src = `${ICON_PATH}/${name}.png`;
+        icon.alt = name;
+        icon.title = name;
+        loseGrid.appendChild(icon);
+    });
   }
+
   mainBias.addEventListener("change", render);
+
+  
 
   // ---- redraw everything ----------------------------------------------------------------------
   function render() {

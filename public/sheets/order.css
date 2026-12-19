@@ -319,6 +319,47 @@
   color: var(--text-muted);
 }
 
+/* ---- bottom: matchups every pick loses ---------------------------------- */
+
+.lose-section {
+  --lose-icon: 48px;                  /* size of each icon */
+  width: min(1600px, 100%);
+  margin: 0 auto;
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.lose-message {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+/* the good news version */
+.lose-message--clear {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  color: var(--success);
+}
+
+.lose-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.lose-icon {
+  width: var(--lose-icon);
+  aspect-ratio: 1 / 1;
+  padding: 3px;
+  border: 2px solid var(--danger);
+  background-color: var(--surface-2);
+  object-fit: contain;
+}
+
 /* ---- phones --------------------------------------------------------------- */
 
 @media (max-width: 800px) {
@@ -328,5 +369,9 @@
 
   .mains-right {
     position: static;
+  }
+
+   .lose-section {
+    --lose-icon: 40px;
   }
 }

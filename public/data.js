@@ -19,6 +19,23 @@ const STAT_DEFS = {
     },
 };
 
+const blurbs = {
+    1 : ["The fair combo is even COOLER the 100th time!", "Daring today aren't we?"],
+    2 : ["Just wait for the smash 6 bananza buffs!", "Game accurate dash attack usage"],
+    3 : ["I paused Elite Smash to be here!", "Actually does need the nair. Isn't any cooler for it"],
+    4 : ["More wifi players than sales numbers", "Could've sworn she was cooler in her games..."],
+    5 : ["Still a lame zoner, but now with cool victory screens!", "Name five metroid prime characters NOW"],
+    6 : ["I wonder want he will do out of shield!", "Accessibility feature double jump"],
+    7 : ["'Suck and cuck' please get a job.", "Getting camped since 1999"],
+    8 : ["His best days will always be behind him", "Upgraded from a Smash character to a Mario character!"],
+    9 : ["Barely any losing matchups, even less relevant players!", "Battle timer is ON"],
+    10 : ["No healthcare is saving you from this freak", "Smash's actual horror rep"], 
+    11 : [""]
+}
+
+const getRandomElement = (arr) => 
+  arr.length ? arr[Math.floor(Math.random() * arr.length)] : undefined;
+
 document.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch("/api/data");
     const data = await response.json();
@@ -29,6 +46,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     let select = document.getElementById('fighterSelect');
     let image = document.getElementById('fighterImage');
+    let blurb = document.getElementById('fighterBlurb');
 
     let matchupsContainer = document.getElementById('matchupsContainer');
     let w = document.getElementById('Winning');
@@ -62,6 +80,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         } else {
             image.src = `/fighterRenders/${attributes[select.value - 1].name}.png`;
         }
+
+        // update blurb 
+
+        blurb.textContent = getRandomElement(blurbs[select.value]);
 
         // update matchups 
         for (tier of document.getElementsByClassName("matchup-tier")) {

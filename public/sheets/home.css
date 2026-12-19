@@ -1,0 +1,135 @@
+/* ===================================================================
+   Home page (index.html)
+ 
+   Four cards in a 2 x 2 grid (one column on phones). The whole card is
+   clickable: the link inside the title stretches over its card (see
+   .section-title a::after). Each card has its own color, set in one place.
+   =================================================================== */
+ 
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 7vw, 9rem);   /* same 7vw as before on big screens, but never tiny on a phone */
+  line-height: 1.05;
+  color: var(--accent);
+  margin: 16px 10px;
+  text-align: center;
+}
+ 
+.sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: min(1100px, calc(100% - 32px));
+  margin: 32px auto 60px;
+}
+ 
+/* ---- a card ------------------------------------------------------------ */
+ 
+.section-card {
+  --card-color: var(--accent);            /* each card overrides this below */
+ 
+  position: relative;                     /* the link's click area stretches to fill this box */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(18px, 2.4vw, 32px);
+  background-color: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+ 
+/* one color per destination: same palette as the results page */
+.section-card:nth-child(1) { --card-color: var(--perfect); }       /* Survey */
+.section-card:nth-child(2) { --card-color: var(--success); }       /* Order */
+.section-card:nth-child(3) { --card-color: var(--accent); }        /* Data */
+.section-card:nth-child(4) { --card-color: var(--danger-mild); }   /* F.A.Q */
+ 
+/* the two tools are the main event; Data and F.A.Q are smaller */
+.section-card:nth-child(n + 3) {
+  padding-block: clamp(14px, 1.8vw, 22px);
+}
+ 
+/* ---- text ----------------------------------------------------------------- */
+ 
+.section-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.4vw, 3.25rem);   /* was 3vw: about 12px on a phone */
+  line-height: 1.1;
+  color: var(--text);
+  transition: color 0.15s ease;
+}
+ 
+.section-card:nth-child(n + 3) .section-title {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+ 
+.section-title a {
+  color: inherit;
+  text-decoration: none;
+}
+ 
+/* stretches the link over the whole card, so clicking anywhere on it works */
+.section-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+ 
+.section-desc {
+  max-width: 50ch;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);    /* was 1vw: about 4px on a phone */
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+ 
+/* ---- hover, press, keyboard focus ------------------------------------------------ */
+ 
+/* hover only where a mouse exists, so a tap doesn't leave a card stuck tilted */
+@media (hover: hover) {
+  .section-card:hover {
+    transform: translateY(-4px) rotate(-1deg);
+    border-color: var(--card-color);
+  }
+ 
+  .section-card:nth-child(even):hover {
+    transform: translateY(-4px) rotate(1deg);   /* tilt the other way, for a looser feel */
+  }
+ 
+  .section-card:hover .section-title {
+    color: var(--card-color);
+  }
+}
+ 
+.section-card:active {
+  transform: scale(0.98);
+}
+ 
+.section-title a:focus-visible {
+  outline: none;                                 /* the card gets the ring instead */
+}
+ 
+.section-card:has(a:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+ 
+.section-card:has(a:focus-visible) .section-title {
+  color: var(--card-color);
+}
+ 
+/* ---- phones ----------------------------------------------------------------------- */
+ 
+@media (max-width: 700px) {
+  .sections {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+ 
