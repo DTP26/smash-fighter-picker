@@ -371,7 +371,74 @@
     position: static;
   }
 
-   .lose-section {
+  .mains-heading {
+    font-size: clamp(2rem, 9vw, 4rem);
+  }
+
+  .lose-section {
     --lose-icon: 40px;
   }
+
+  .priority-rank {
+    font-size: 1.3rem;
+  }
+ 
+  .priority-icon {
+    width: 32px;
+    height: 32px;
+  }
+ 
+  .priority-name {
+    font-size: 1.1rem;
+  }
+
+  .main-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+ 
+  .main-portrait {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+ 
+  .main-render {
+    width: 72px;
+    flex: none;
+  }
+ 
+  .main-count {
+    margin: 0;
+    text-align: left;
+  }
+
+.pick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background-color: var(--bg);
+  border-radius: var(--radius-lg);
+}
+
+.pick-tile {
+  position: relative;                    /* the number badge is positioned against this */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  aspect-ratio: 1 / 1;
+  padding: 2px;
+  border: 2px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.6rem;                     /* only visible when an icon file is missing */
+  line-height: 1.1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
 }

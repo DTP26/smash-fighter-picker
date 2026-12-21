@@ -363,13 +363,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     loseGrid.replaceChildren();
 
+    if (picks.length == 0) {
+      loseMessage.textContent = "";
+      return;
+    }
     if (allLose.size === 0) {
       loseMessage.className = "lose-message lose-message--clear";
       loseMessage.textContent = "Congrats! Your lineup has an at least debately even matchup into every character!";
       return;
     }
 
-    const who = picks.length === 1 ? "Your character loses to " : "Warning: All of your roster lose to ";
+    const who = picks.length === 1 ? "Your character loses to " : "All of your roster loses to ";
     const them = allLose.size === 1 ? "this character" : `these ${allLose.size} characters`;
     loseMessage.className = "lose-message";
     loseMessage.textContent = `${who} ${them}:`;

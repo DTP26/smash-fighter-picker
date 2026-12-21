@@ -91,3 +91,35 @@
   margin-bottom: 10px;
 }
 
+@media (max-width: 800px) {
+  .data-grid {
+    grid-template-columns: minmax(0, 1fr);  
+    gap: 24px;
+  }
+ 
+  .fighter-select {
+    width: min(100%, 360px);                  
+  }
+ 
+  .fighter-render {
+    max-width: min(100%, 320px);              
+    padding: 8px;
+  }
+ 
+  .fighter-blurb {
+    width: 92%;
+    font-size: 1.05rem;
+  }
+ 
+  .fighter-icon {
+    width: 32px;
+  }
+ 
+  .fighter-attributes {
+    margin: 0;
+    padding: 0 12px;                          
+    font-size: 1.15rem;
+  }
+}
+ 
+
