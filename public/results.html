@@ -78,9 +78,25 @@
       },
     };
 
+    let attributes = [];
+    let matchups = {};
+
+    async function loadInformation() {
+      const response = await fetch("/api/data");
+
+      if (!response.ok) {
+          throw new Error(`API error: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      attributes = data.attributes;
+      matchups = data.matchups;
+    }
+
+
     const results = JSON.parse(localStorage.getItem('results')) || [];
     const { attributeRequests = [], matchupRequests = {} } = JSON.parse(localStorage.getItem('requirements')) || {};
-    const { attributes = [], matchups = {} } = JSON.parse(localStorage.getItem('information')) || {};
     const container = document.getElementById('resultsContainer');
     const grid = document.getElementById('matchupGrid');
     const matchupExplain = document.getElementById('matchupExplain');
@@ -474,6 +490,8 @@
   }
  
     (async () => {
+
+      await loadInformation();
       
       // sort every character into a group by overall score. 
       const buckets = new Map(GROUPS.map(group => [group.state, []]));

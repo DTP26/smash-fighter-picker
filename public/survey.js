@@ -267,8 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "requirements",
         JSON.stringify({attributeRequests, matchupRequests})
     );
-
-
+    
     window.location.href = "results.html";
   });
 });
