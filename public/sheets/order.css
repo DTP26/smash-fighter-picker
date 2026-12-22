@@ -311,12 +311,21 @@
   width: 32px;
   aspect-ratio: 1 / 1;
   padding: 2px;
+  margin: 2px;
   object-fit: contain;
+  border: 2px solid;
 }
 
 .main-empty {
   margin: 0;
   color: var(--text-muted);
+}
+
+.matchup-explain {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: min(2cqb, 2cqi);
+  line-height: 1.2;
 }
 
 /* ---- bottom: matchups every pick loses ---------------------------------- */

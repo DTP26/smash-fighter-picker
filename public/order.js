@@ -1,27 +1,11 @@
-// ===================================================================
-// Mains page
-//
-// Pick up to MAX_PICKS characters, order them by priority, and see which
-// of them is the best pick into every matchup. There is no submit button:
-// every click or drag calls render(), which redraws the page from `picks`.
-//
-// The data flow is one-way:
-//   picks (an array of character ids, best priority first)
-//     -> characterOrder()  decides who covers which matchup
-//     -> render()          redraws the grid, the priority list and the results
-// To change what the page shows, change `picks`, then call render().
-// ===================================================================
+// code for the orderer page
 
-// ---- settings you might want to change --------------------------------
+const maxPicks = 5;                      
+const ICON_PATH = "fighterIcons";       
+const RENDER_PATH = "fighterRenders";   
+const STORAGE_KEY = "mainsPicks";          
+const assetsURL = "https://pub-08a35886f6af45179eca537d5272e0e2.r2.dev";
 
-const MAX_PICKS = 5;                       // also the number of result rows (the CSS reads it from here)
-const ICON_PATH = "/fighterIcons";         // small icons: pick grid, priority list, matchup icons
-const RENDER_PATH = "/fighterRenders";     // big portraits on the right
-const STORAGE_KEY = "mainsPicks";          // where the picks are remembered for this tab
-
-// Ivysaur (39), Charizard (40) and Mythra (87) are part of Pokemon Trainer (38)
-// and Pyra & Mythra (86), so they are never shown or counted on their own.
-const MERGED_IDS = new Set([39, 40, 87]);
 
 // ---- small helpers that don't touch the page ----------------------------
 
@@ -32,12 +16,6 @@ function displayName(fighter) {
   return fighter.name;
 }
 
-// 1 -> "1st", 2 -> "2nd", 11 -> "11th", ...
-function ordinal(n) {
-  const lastTwo = n % 100;
-  if (lastTwo >= 11 && lastTwo <= 13) return n + "th";
-  return n + (["th", "st", "nd", "rd"][n % 10] || "th");
-}
 
 // Finds the best option amongst the user's selected characters for each matchup
 // Also keeps track of matchups that all of the characters lose
@@ -91,7 +69,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const loseGrid = document.getElementById("loseGrid");
   const loseMessage = document.getElementById("loseMessage");
 
-  // ---- load the data -----------------------------------------------------
+  // load the data 
   let characters;
   let matchups;
   try {
@@ -106,8 +84,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  // ---- the roster ----------------------------------------------------------
-  const roster = characters.filter(c => !MERGED_IDS.has(Number(c.id)));
+  // display the grid
+  const roster = characters.filter(c => c.id != 39 && c.id != 40 && c.id != 87);
   const isMii = c => displayName(c).includes("Mii");
   // grid order = id order with the Miis last, like the select screen
   const gridOrder = [...roster.filter(c => !isMii(c)), ...roster.filter(isMii)];
@@ -116,25 +94,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   const orderIndex = new Map(gridOrder.map((c, i) => [Number(c.id), i]));
   const opponentIds = roster.map(c => Number(c.id));
 
-  // ---- state -----------------------------------------------------------------
-  // The only thing that changes while the page is used: character ids, best priority first.
-  let picks = loadPicks();
+  
+  let picks;
 
-  function loadPicks() {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY)) || [];
-      return [...new Set(saved.map(Number))].filter(id => byId.has(id)).slice(0, MAX_PICKS);
-    } catch {
-      return [];
-    }
-  }
+  // loads saved picks if available
 
-  function savePicks() {
-    try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(picks));
-    } catch {
-      // storage can be blocked; the page still works without it
-    }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY)) || [];
+    picks = [...new Set(saved.map(Number))].filter(id => byId.has(id)).slice(0, maxPicks);
+  } catch {
+    picks = [];
   }
 
   // ---- tiny DOM helper -------------------------------------------------------------
@@ -160,7 +129,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     tile.setAttribute("aria-pressed", "false");
 
     const img = el("img");
-    img.src = `${ICON_PATH}/${name}.png`;
+    img.src = `${assetsURL}/${ICON_PATH}/${name}.png`;
     img.alt = "";
     img.loading = "lazy";
     // if an icon file is missing, show the name instead of a blank tile
@@ -183,7 +152,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function togglePick(id) {
     if (picks.includes(id)) {
       picks = picks.filter(pick => pick !== id);
-    } else if (picks.length < MAX_PICKS) {
+    } else if (picks.length < maxPicks) {
       picks.push(id);
     } else {
       return; // already full
@@ -204,7 +173,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         tile.setAttribute("aria-pressed", "true");
       }
     });
-    pickGrid.dataset.full = picks.length >= MAX_PICKS;  // the CSS dims the rest when full
+    pickGrid.dataset.full = picks.length >= maxPicks;  // the CSS dims the rest when full
   }
 
   // ---- the priority list (bottom left) ---------------------------------------------------
@@ -231,10 +200,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       const item = el("li", "priority-item");
       item.draggable = true;
       item.dataset.id = id;
-      item.dataset.rank = index + 1;   // the CSS uses this for the gold / silver / bronze borders
+      item.dataset.rank = index + 1;   
 
       const icon = el("img", "priority-icon");
-      icon.src = `${ICON_PATH}/${name}.png`;
+      icon.src = `${assetsURL}/${ICON_PATH}/${name}.png`;
       icon.alt = "";
 
       const buttons = el("span", "priority-buttons");
@@ -308,11 +277,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     entries.forEach(entry => fitIcons(entry.target));
   });
 
-
   function renderResults() {
     resizeObserver.disconnect();
     resultsBox.replaceChildren();
-    resultsBox.style.setProperty("--slots", MAX_PICKS);   // the CSS makes this many equal rows
+    resultsBox.style.setProperty("--slots", maxPicks);   // the CSS makes this many equal rows
 
     // build the object characterOrder expects, then let it hand out the matchups
     const mains = {};
@@ -333,7 +301,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const portrait = el("div", "main-portrait");
 
       const portraitImg = el("img", "main-render");
-      portraitImg.src = `${RENDER_PATH}/${name}.png`;
+      portraitImg.src = `${assetsURL}/${RENDER_PATH}/${name}.png`;
       portraitImg.alt = name;
       portrait.appendChild(portraitImg);
       portrait.appendChild(el("p", "main-count", `\n best option vs ${Math.round(wins.length / 86 * 100)}% of the cast`));
@@ -343,9 +311,29 @@ document.addEventListener("DOMContentLoaded", async () => {
       wins.forEach(opponentId => {
         const opponentName = displayName(byId.get(opponentId));
         const icon = el("img", "main-icon");
-        icon.src = `${ICON_PATH}/${opponentName}.png`;
+        icon.src = `${assetsURL}/${ICON_PATH}/${opponentName}.png`;
         icon.alt = opponentName;
         icon.title = opponentName;
+        let borderColor = "";
+        let matchupScore = matchups[id][opponentId] - matchups[opponentId][id];
+        switch (matchupScore) {
+          case 2:
+            borderColor = "var(--perfect)";
+            break;
+          case 1:
+            borderColor = "var(--success)";
+            break;
+          case -1:
+            borderColor = "var(--danger-mild)";
+            break;
+          case -2:
+            borderColor = "var(--danger)";
+            break;
+          default:
+            borderColor = "var(--accent)";
+        }
+
+        icon.style.borderColor = borderColor;        
         icons.appendChild(icon);
       });
       if (wins.length === 0) {
@@ -382,7 +370,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       .forEach(id => {
         const name = displayName(byId.get(id));
         const icon = el("img", "lose-icon");
-        icon.src = `${ICON_PATH}/${name}.png`;
+        icon.src = `${assetsURL}/${ICON_PATH}/${name}.png`;
         icon.alt = name;
         icon.title = name;
         loseGrid.appendChild(icon);
@@ -393,12 +381,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   
 
-  // ---- redraw everything ----------------------------------------------------------------------
+  // redraw everything 
   function render() {
     renderGrid();
     renderList();
     renderResults();
-    savePicks();
+    // saves state of the page
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(picks));
+    } catch {
+    }
   }
 
   render();

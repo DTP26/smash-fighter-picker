@@ -106,6 +106,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const formGroups = document.querySelectorAll('.form-group');
 
+  const assetsURL = "https://pub-08a35886f6af45179eca537d5272e0e2.r2.dev";
+
   // Updates the videos displayed based on what attributes are selected
   formGroups.forEach(group => {
     const select = group.querySelector('select');
@@ -117,16 +119,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // case with select box
     if (select) {
       select.addEventListener('change', () => {
-        video.src = `/statVods/${select.name}_${select.value}.mp4`;
+        video.src = `${assetsURL}/statVods/${select.name}_${select.value}.mp4`;
         video.load();
       });
       // accounts for retaining video on site refresh
-      video.src = `/statVods/${select.name}_${select.value}.mp4`;
+      video.src = `${assetsURL}/statVods/${select.name}_${select.value}.mp4`;
       video.load();
     } 
     // case with single checkbox
     else if (checkbox) {
-      video.src = `/statVods/${checkbox.name}.mp4`;
+      video.src = `${assetsURL}/statVods/${checkbox.name}.mp4`;
       video.load();
     }
   });

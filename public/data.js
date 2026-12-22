@@ -24,6 +24,9 @@ const STAT_DEFS = {
 const getRandomElement = (arr) => 
   arr.length ? arr[Math.floor(Math.random() * arr.length)] : undefined;
 
+const assetsURL = "https://pub-08a35886f6af45179eca537d5272e0e2.r2.dev";
+
+
 document.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch("/api/data");
     const data = await response.json();
@@ -62,11 +65,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     select.addEventListener('change', () => {
         // update character image
         if (select.value == 38) {
-            image.src = `/fighterRenders/Pokemon Trainer.png`;
+            image.src = `${assetsURL}/fighterRenders/Pokemon Trainer.png`;
         } else if (select.value == 86) {
-            image.src = `/fighterRenders/Pyra & Mythra.png`;
+            image.src = `${assetsURL}/fighterRenders/Pyra & Mythra.png`;
         } else {
-            image.src = `/fighterRenders/${attributes[select.value - 1].name}.png`;
+            image.src = `${assetsURL}/fighterRenders/${attributes[select.value - 1].name}.png`;
         }
 
         // update matchups 
@@ -78,11 +81,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             const img = document.createElement("img");
             img.className = "fighter-icon";
             if (character.id == 38) {
-                img.src = `/fighterIcons/Pokemon Trainer.png`;
+                img.src = `${assetsURL}/fighterIcons/Pokemon Trainer.png`;
             } else if (character.id == 86) {
-                img.src = `/fighterIcons/Pyra & Mythra.png`;
+                img.src = `${assetsURL}/fighterIcons/Pyra & Mythra.png`;
             } else {
-                img.src = `/fighterIcons/${character.name}.png`;
+                img.src = `${assetsURL}/fighterIcons/${character.name}.png`;
             }
             if (character.id == 39 || character.id == 40 || character.id == 87) {
                 continue;
