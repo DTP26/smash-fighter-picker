@@ -1,20 +1,8 @@
-/* ===================================================================
-   Mains page (mains.html)
 
-   Self-contained: it only borrows your color, radius and font variables
-   from styles.css (--bg, --surface, --surface-2, --border, --text,
-   --text-muted, --accent, --radius-lg, --radius-md, --font-display).
-
-   Layout: two columns. Left = pick grid on top, priority list below.
-   Right = MAX_PICKS equal rows that always have room, so nothing scrolls
-   and the layout never jumps when you add or remove a character.
-   =================================================================== */
-
-/* ---- knobs --------------------------------------------------------- */
 
 .mains-layout {
-  --tile: 40px;     /* size of one character button in the pick grid */
-  --rank-1: rgb(255, 217, 0);           /* gold, silver, bronze: same as the rank labels on the results page */
+  --tile: 40px;    
+  --rank-1: rgb(255, 217, 0);          
   --rank-2: silver;
   --rank-3: rgb(205, 127, 50);
 
@@ -42,9 +30,9 @@
   text-align: center;
   color: var(--text-muted);
   margin-inline: auto;
+  margin-bottom: 32px;
 }
 
-/* ---- left: the pick grid ------------------------------------------- */
 
 .pick-grid {
   display: flex;
@@ -58,7 +46,7 @@
 }
 
 .pick-tile {
-  position: relative;                    /* the number badge is positioned against this */
+  position: relative;                   
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,7 +57,7 @@
   background-color: var(--surface-2);
   color: var(--text);
   font: inherit;
-  font-size: 0.6rem;                     /* only visible when an icon file is missing */
+  font-size: 0.6rem;                    
   line-height: 1.1;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
@@ -79,7 +67,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  pointer-events: none;                  /* clicks always land on the button, not the image */
+  pointer-events: none;                  
 }
 
 @media (hover: hover) {
@@ -89,18 +77,17 @@
   }
 }
 
-/* picked: yellow, with the priority number in a badge (mains.js sets data-rank) */
+
 .pick-tile[aria-pressed="true"] {
   border-color: var(--text);
 }
 
-/* when 5 are picked, the rest look unavailable (mains.js sets data-full) */
+
 .pick-grid[data-full="true"] .pick-tile:not([aria-pressed="true"]) {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
-/* ---- left: the priority list ----------------------------------------- */
 
 .priority-list {
   display: grid;
@@ -189,7 +176,6 @@
   color: var(--text-muted);
 }
 
-/* gold / silver / bronze for the top three, the same colors as the results page ranks */
 .priority-item[data-rank="1"],
 .main-row[data-rank="1"] { border-color: var(--rank-1); }
 
@@ -257,9 +243,8 @@
   color: var(--text-muted);
 }
 
-/* ---- right: the result rows --------------------------------------------- */
 
-/* stays on screen while you scroll the left side */
+
 .mains-right {
   position: sticky;
   top: 12px;
@@ -307,13 +292,28 @@
   min-width: 0;
 }
 
+.char-container {
+  border: 2px solid;
+  flex-direction: column;
+  align-items: center;
+  width: 36px;
+  object-fit: contain;
+  margin: 0 auto;
+  display: inline-block;
+}
+
 .main-icon {
   width: 32px;
   aspect-ratio: 1 / 1;
   padding: 2px;
-  margin: 2px;
   object-fit: contain;
-  border: 2px solid;
+  margin-top: auto;
+}
+
+.main-text {
+  font-size: 12px;
+  text-align: center;
+  margin-top: auto;
 }
 
 .main-empty {
@@ -328,10 +328,8 @@
   line-height: 1.2;
 }
 
-/* ---- bottom: matchups every pick loses ---------------------------------- */
-
 .lose-section {
-  --lose-icon: 48px;                  /* size of each icon */
+  --lose-icon: 48px;                 
   width: min(1600px, 100%);
   margin: 0 auto;
   padding: 12px 16px;
@@ -344,7 +342,7 @@
   color: var(--text-muted);
 }
 
-/* the good news version */
+
 .lose-message--clear {
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.6rem);
@@ -369,7 +367,7 @@
   object-fit: contain;
 }
 
-/* ---- phones --------------------------------------------------------------- */
+
 
 @media (max-width: 800px) {
   .mains-layout {
@@ -422,32 +420,32 @@
     text-align: left;
   }
 
-.pick-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 3px;
-  padding: 12px;
-  margin-bottom: 12px;
-  background-color: var(--bg);
-  border-radius: var(--radius-lg);
-}
+  .pick-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: var(--bg);
+    border-radius: var(--radius-lg);
+  }
 
-.pick-tile {
-  position: relative;                    /* the number badge is positioned against this */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 25px;
-  aspect-ratio: 1 / 1;
-  padding: 2px;
-  border: 2px solid var(--border);
-  background-color: var(--surface-2);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.6rem;                     /* only visible when an icon file is missing */
-  line-height: 1.1;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-}
+  .pick-tile {
+    position: relative;                    /* the number badge is positioned against this */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    aspect-ratio: 1 / 1;
+    padding: 2px;
+    border: 2px solid var(--border);
+    background-color: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.6rem;                     /* only visible when an icon file is missing */
+    line-height: 1.1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  }
 }

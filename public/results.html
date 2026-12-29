@@ -13,7 +13,9 @@
 </head>
 
 <section id="home-start">
-    <h1 class="title-label"><a href="index.html">Smash Finder</a></h1>
+    <a href="index.html">
+      <img src="logos/cyf_black_bg.png" class="logo-image-smaller">
+    </a>
     <nav class="navbar-pages">
       <ul>
         <li><a class="navbar-page" href="survey.html">Survey</a></li>
@@ -34,14 +36,7 @@
 
     </div>
     <div class="compare-container" id = "compareContainer">
-      <div class="matchup-explain" id = "matchupExplain">
-        <span class="legend--perfect">Winning, </span>
-        <span class="legend--match">Winning/Even, </span>  
-        <span class="legend--mid">Even, </span>
-        <span class="legend--volatile">Volatile (Winning/Losing), </span>
-        <span class="legend--mismatch">Even/Losing, </span>
-        <span class="legend--bigMismatch">Losing </span> 
-      </div>
+      
       <div class="matchup-grid--results" id="matchupGrid"></div>
       <div class="attribute-list" id="statResults"></div>
       <div class="score-list" id="overallScore"></div>
@@ -337,6 +332,10 @@
     });
 
     tile.appendChild(img);
+    
+    const matchupText = document.createElement("a");
+    matchupText.className = "matchup-text";
+    tile.append(matchupText);
     return tile;
   }
 
@@ -407,6 +406,7 @@
             tile.dataset.state = "neutral";
         }
       }
+      tile.children[1].textContent = tile.dataset.state;
     }
   }
   function colorattributeList(fighter) {

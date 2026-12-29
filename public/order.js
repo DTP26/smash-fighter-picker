@@ -310,37 +310,54 @@ document.addEventListener("DOMContentLoaded", async () => {
       const icons = el("div", "main-icons");
       wins.forEach(opponentId => {
         const opponentName = displayName(byId.get(opponentId));
+        const charContainer = el("div", "char-container");
+        
         const icon = el("img", "main-icon");
         icon.src = `${assetsURL}/${ICON_PATH}/${opponentName}.png`;
         icon.alt = opponentName;
         icon.title = opponentName;
         let borderColor = "";
+        let matchuptext = "";
         let matchupScore = matchups[id][opponentId] - matchups[opponentId][id];
         switch (matchupScore) {
           case 2:
             borderColor = "var(--perfect)";
+            matchuptext = "W";
             break;
           case 1:
             borderColor = "var(--success)";
+            matchuptext = "W/E";
             break;
           case -1:
             borderColor = "var(--danger-mild)";
+            matchuptext = "E/L";
             break;
           case -2:
             borderColor = "var(--danger)";
+            matchuptext = "L";
             break;
           default:
             borderColor = "var(--accent)";
+            matchuptext = "E";
         }
 
-        icon.style.borderColor = borderColor;        
-        icons.appendChild(icon);
+        console.log(matchuptext);
+
+        charContainer.style.borderColor = borderColor;      
+        const charText = el("p", "main-text", matchuptext);
+        charText.style.color = borderColor;
+        charContainer.appendChild(icon);
+        charContainer.appendChild(charText);
+        icons.appendChild(charContainer);
+
       });
       if (wins.length === 0) {
         icons.appendChild(el("p", "main-empty", "Might be best to drop this character..."));
       }
 
       const body = el("div", "main-body");
+      
+
       body.appendChild(icons);
 
       row.appendChild(portrait);

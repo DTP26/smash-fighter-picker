@@ -43,6 +43,19 @@ body {
   text-align: left;
 }
 
+.logo-image {
+  max-width: 100%;
+  display: block;
+  margin-inline: auto;
+  height: auto;
+}
+
+.logo-image-smaller {
+  width: 250px;
+  display: block;
+  height: auto;
+}
+
 
 /* Section seperator */
 
@@ -68,7 +81,7 @@ a:active {
   padding: 16px 32px;
   position: absolute;
   right: 20px;
-  top: 20px;
+  top: 60px;
 }
 
 .navbar-pages > ul {
