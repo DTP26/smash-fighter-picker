@@ -52,7 +52,7 @@ body {
 
 .logo-image-smaller {
   width: 250px;
-  display: block;
+  display: inline-block;
   height: auto;
 }
 

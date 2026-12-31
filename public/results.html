@@ -14,7 +14,7 @@
 
 <section id="home-start">
     <a href="index.html">
-      <img src="logos/cyf_black_bg.png" class="logo-image-smaller">
+      <img src="https://assets.ultcyf.app/logos/cyf_black_bg.png" class="logo-image-smaller">
     </a>
     <nav class="navbar-pages">
       <ul>
@@ -97,6 +97,7 @@
     const matchupExplain = document.getElementById('matchupExplain');
     const attributeList = document.getElementById('statResults');
     const overallScore = document.getElementById('overallScore');
+    const assetsURL = "https://assets.ultcyf.app";
 
     let maxAttributeScore = 0;
     for (const attribute of attributeRequests) {
@@ -187,7 +188,7 @@
       label.className = 'fighter-name';
  
       
-      img.src = `/fighterRenders/${name}.png`;
+      img.src = `${assetsURL}/fighterRenders/${name}.png`;
       img.alt = name;
       label.textContent = character.name;
  
@@ -320,7 +321,7 @@
     tile.setAttribute("aria-pressed", "false");
 
     const img = document.createElement("img");
-    img.src = `/fighterIcons/${tile.title}.png`;
+    img.src = `${assetsURL}/fighterIcons/${tile.title}.png`;
     img.alt = ""; // the button's aria-label already names it
     img.loading = "lazy";
 

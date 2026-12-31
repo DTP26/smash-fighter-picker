@@ -10,9 +10,10 @@
 document.addEventListener("DOMContentLoaded", async () => {
   
   // variables for character icon paths and extensions just in case they require chaninging later
-  const ICON_PATH = "/fighterIcons";
+  const ICON_PATH = "fighterIcons";
   const ICON_EXT = "png";
   const STORAGE_KEY = "matchupPicker";
+  const assetsURL = "https://assets.ultcyf.app";
 
   // refers to the grid of clickable character icons 
   const grid = document.getElementById("matchupGrid");
@@ -68,7 +69,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     tile.setAttribute("aria-pressed", "false");
 
     const img = document.createElement("img");
-    img.src = `${ICON_PATH}/${tile.title}.${ICON_EXT}`;
+    img.src = `${assetsURL}/${ICON_PATH}/${tile.title}.${ICON_EXT}`;
     img.alt = ""; // the button's aria-label already names it
     img.loading = "lazy";
 

@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const formGroups = document.querySelectorAll('.form-group');
 
-  const assetsURL = "https://pub-08a35886f6af45179eca537d5272e0e2.r2.dev";
+  const assetsURL = "https://assets.ultcyf.app";
 
   // Updates the videos displayed based on what attributes are selected
   formGroups.forEach(group => {

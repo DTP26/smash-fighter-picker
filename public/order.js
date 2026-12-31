@@ -4,7 +4,7 @@ const maxPicks = 5;
 const ICON_PATH = "fighterIcons";       
 const RENDER_PATH = "fighterRenders";   
 const STORAGE_KEY = "mainsPicks";          
-const assetsURL = "https://pub-08a35886f6af45179eca537d5272e0e2.r2.dev";
+const assetsURL = "https://assets.ultcyf.app";
 
 
 // ---- small helpers that don't touch the page ----------------------------

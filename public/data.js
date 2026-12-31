@@ -24,7 +24,7 @@ const STAT_DEFS = {
 const getRandomElement = (arr) => 
   arr.length ? arr[Math.floor(Math.random() * arr.length)] : undefined;
 
-const assetsURL = "https://pub-08a35886f6af45179eca537d5272e0e2.r2.dev";
+const assetsURL = "https://assets.ultcyf.app";
 
 
 document.addEventListener("DOMContentLoaded", async () => {
