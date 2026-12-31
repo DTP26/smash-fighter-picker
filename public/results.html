@@ -106,10 +106,6 @@
     const maxMatchupScore = Object.keys(matchupRequests || {}).length;
     const maxTotalScore = maxAttributeScore + maxMatchupScore;
 
-    console.log(attributeRequests);
-    console.log(matchupRequests);
-    console.log(results);
-
     if (attributeRequests.length == 0) {
       grid.style.height = "50vh";
     } else if (Object.keys(matchupRequests).length == 0) {
