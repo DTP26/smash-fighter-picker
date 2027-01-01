@@ -354,6 +354,9 @@
     let bestSize = 0;
     let bestColumns = 1;
 
+    const isMobile = window.innerWidth <= 600;
+    const maxTileSize = isMobile ? Infinity : Infinity;
+
     // Try every possible column count
     for (let columns = 1; columns <= tileCount; columns++) {
         const rows = Math.ceil(tileCount / columns);
@@ -362,7 +365,7 @@
         const tileHeight = (gridHeight - (rows - 1) * gap) / rows;
 
         // Tiles must fit both horizontally and vertically
-        const size = Math.min(tileWidth, tileHeight);
+        const size = Math.min(tileWidth, tileHeight, maxTileSize);
 
         if (size > bestSize) {
             bestSize = size;
