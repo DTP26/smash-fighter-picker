@@ -142,6 +142,11 @@ a:active {
     margin: 8px 5px 8px;
   }
 
+  .logo-image-smaller {
+    width: 100px;
+  }
+
+
   .seperator {
     height: 4px;
     margin: 15px auto;
